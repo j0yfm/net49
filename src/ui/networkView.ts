@@ -27,7 +27,7 @@ export class NetworkView {
     const legend = h('div', { class: 'legend' },
       h('span', null, h('i', { class: 'sw pos' }), '+ polarity'),
       h('span', null, h('i', { class: 'sw neg' }), '− polarity'),
-      h('span', null, 'line width = |gain|, opacity = measured source level × gain; ring = unit level; red outline = unit at safety ceiling'),
+      h('span', null, 'line width = |gain|, opacity = measured source level × gain; ring = unit level; pink outline = unit at safety ceiling'),
     );
     this.el = h('div', { class: 'view netview' },
       h('div', { class: 'graph-wrap' }, this.graph),
@@ -91,7 +91,7 @@ export class NetworkView {
       const act = lv ? Math.min(1, Math.sqrt(lv[s] * g * 6)) : 0;
       const alpha = 0.12 + 0.88 * act;
       const sel = i === this.net.selConn || i === this.hoverConn;
-      ctx.strokeStyle = hl.has(i) ? '#1d5fd1' : pol > 0 ? `rgba(30,30,28,${alpha})` : `rgba(196,62,28,${alpha})`;
+      ctx.strokeStyle = hl.has(i) ? '#d9c51a' : pol > 0 ? `rgba(47,111,184,${alpha})` : `rgba(224,36,90,${alpha})`;
       ctx.lineWidth = sel ? 3 : 0.5 + g * 2.5;
       if (hl.has(i)) ctx.lineWidth = 3;
       ctx.beginPath();
@@ -120,15 +120,15 @@ export class NetworkView {
       const l = lv ? lv[i] : 0;
       const ldb = l > 0 ? Math.max(0, Math.min(1, (20 * Math.log10(l) + 80) / 80)) : 0;
       ctx.beginPath(); ctx.arc(p.x, p.y, this.r, 0, Math.PI * 2);
-      ctx.fillStyle = '#f4f2ec'; ctx.fill();
-      ctx.lineWidth = 1; ctx.strokeStyle = '#555'; ctx.stroke();
+      ctx.fillStyle = '#e6eef0'; ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = '#33444a'; ctx.stroke();
       // level ring (proportional to measured RMS, log scale −80..0 dB)
       if (ldb > 0) {
         ctx.beginPath(); ctx.arc(p.x, p.y, this.r - 2, -Math.PI / 2, -Math.PI / 2 + ldb * Math.PI * 2);
-        ctx.lineWidth = 3; ctx.strokeStyle = '#222'; ctx.stroke();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#3fae3f'; ctx.stroke();
       }
-      if (sat && sat[i]) { ctx.beginPath(); ctx.arc(p.x, p.y, this.r + 2, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.strokeStyle = '#d0301a'; ctx.stroke(); }
-      if (i === this.net.selUnit) { ctx.beginPath(); ctx.arc(p.x, p.y, this.r + 5, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.strokeStyle = '#1d5fd1'; ctx.stroke(); }
+      if (sat && sat[i]) { ctx.beginPath(); ctx.arc(p.x, p.y, this.r + 2, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.strokeStyle = '#e0245a'; ctx.stroke(); }
+      if (i === this.net.selUnit) { ctx.beginPath(); ctx.arc(p.x, p.y, this.r + 5, 0, Math.PI * 2); ctx.lineWidth = 2; ctx.strokeStyle = '#141414'; ctx.stroke(); }
       ctx.fillStyle = '#111';
       ctx.fillText(String(i), p.x, p.y);
     }
@@ -145,7 +145,7 @@ export class NetworkView {
     const s = Math.floor(Math.min(w, hh) / N);
     const ox = Math.floor((w - s * N) / 2), oy = 0;
     ctx.clearRect(0, 0, w, hh);
-    ctx.fillStyle = '#ebe8e0';
+    ctx.fillStyle = '#e6eef0';
     ctx.fillRect(ox, oy, s * N, s * N);
     const m = this.net.matrix;
     for (let i = 0; i < NN; i++) {
@@ -154,7 +154,7 @@ export class NetworkView {
       const g = m[i * CF + C.strength] * m[i * CF + C.atten];
       const act = lv ? Math.min(1, Math.sqrt(lv[r] * g * 6)) : 0;
       const a = 0.25 + 0.75 * Math.max(g, act);
-      ctx.fillStyle = m[i * CF + C.polarity] > 0 ? `rgba(30,30,28,${a})` : `rgba(196,62,28,${a})`;
+      ctx.fillStyle = m[i * CF + C.polarity] > 0 ? `rgba(47,111,184,${a})` : `rgba(224,36,90,${a})`;
       ctx.fillRect(ox + c * s, oy + r * s, s - (s > 4 ? 1 : 0), s - (s > 4 ? 1 : 0));
     }
     // grid every 7
@@ -171,10 +171,10 @@ export class NetworkView {
       ctx.strokeStyle = col; ctx.lineWidth = 1.5;
       ctx.strokeRect(ox + cdst(i) * s - 0.5, oy + csrc(i) * s - 0.5, s + 1, s + 1);
     };
-    mark(this.net.selConn, '#1d5fd1');
-    mark(this.hoverCell, '#888');
+    mark(this.net.selConn, '#141414');
+    mark(this.hoverCell, '#d9c51a');
     // selected unit row / column
-    ctx.fillStyle = 'rgba(29,95,209,0.07)';
+    ctx.fillStyle = 'rgba(236,217,35,0.18)';
     ctx.fillRect(ox, oy + this.net.selUnit * s, N * s, s);
     ctx.fillRect(ox + this.net.selUnit * s, oy, s, N * s);
     (this.mat as any)._geom = { ox, oy, s };

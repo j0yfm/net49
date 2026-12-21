@@ -169,11 +169,11 @@ export class CircuitView {
     const ctx = c.getContext('2d')!;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, hh);
-    ctx.strokeStyle = '#ccc'; ctx.beginPath(); ctx.moveTo(0, hh / 2); ctx.lineTo(w, hh / 2); ctx.stroke();
+    ctx.strokeStyle = '#141414'; ctx.beginPath(); ctx.moveTo(0, hh / 2); ctx.lineTo(w, hh / 2); ctx.stroke();
     const u = this.net.selUnit;
     if (m && m.probe === u) {
       const sc = m.scope; const ceil = this.net.global.unitCeiling;
-      ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.strokeStyle = '#e0245a'; ctx.lineWidth = 1; ctx.beginPath();
       for (let i = 0; i < sc.length; i++) { const x = (i / (sc.length - 1)) * w, y = hh / 2 - (sc[i] / ceil) * (hh / 2 - 2); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
       ctx.stroke();
       const l = m.levels[u], p = m.peaks[u];
